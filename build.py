@@ -57,7 +57,7 @@ for v in 'A':
 {app}
 </script>
 '''
-    open('docs/index.html','w',encoding='utf-8').write(re.sub(r'<title>[^<]*</title>','<title>Atlas des projets TotalEnergies</title>',html,1))
+    open('docs/index.html','w',encoding='utf-8').write(re.sub(r'<title>[^<]*</title>','<title>Atlas des projets TotalEnergies</title>',html,count=1))
     print(v,len(html))
 
 # --- SEO : canonical, og:url, contenu sans JavaScript ---
