@@ -125,7 +125,7 @@ function paintChrome(r){document.documentElement.lang=lang;$('brand').innerHTML=
  const dk=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
  $('bt').innerHTML=dk?'☀':'☾';$('bt').setAttribute('aria-label',lang==='fr'?(dk?'Thème clair':'Thème sombre'):(dk?'Light theme':'Dark theme'));
  $('ft').textContent=d('ft')+' · '+d('ill_ft')}
-const CANON='https://claude.ai/artifact/KoxXaJCiPrGihTCReWJMTz';
+const CANON='https://massfr.github.io/atlas-totalenergies/';
 document.addEventListener('click',e=>{const j=e.target.closest&&e.target.closest('[data-jump]');if(!j)return;const t=document.getElementById(j.dataset.jump);if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 function seo(r){const pr=P_BY[r],fr=lang==='fr';const pg={projets:fr?'Les projets':'The projects',donnees:fr?'Le Groupe en chiffres':'The Group in figures',demarche:fr?'Démarche et contact':'Approach and contact'}[r];
  const site=fr?'Atlas des projets TotalEnergies':'TotalEnergies projects atlas';const ttl=pr?pr.name+' · '+site:pg?pg+' · '+site:site;document.title=ttl;

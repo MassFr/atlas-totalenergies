@@ -1,6 +1,6 @@
 import asyncio,json,sys
 from playwright.async_api import async_playwright
-F=''+__import__('pathlib').Path('dist/index.html').resolve().as_uri()+''
+F=''+__import__('pathlib').Path('docs/index.html').resolve().as_uri()+''
 AUD=r"""()=>{const o={};const q=s=>[...document.querySelectorAll(s)];
 o.title=document.title;o.lang=document.documentElement.lang;
 o.desc=(document.querySelector('meta[name=description]')||{}).content;

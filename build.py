@@ -57,16 +57,16 @@ for v in 'A':
 {app}
 </script>
 '''
-    open('dist/index.html','w',encoding='utf-8').write(html)
+    open('docs/index.html','w',encoding='utf-8').write(re.sub(r'<title>[^<]*</title>','<title>Atlas des projets TotalEnergies</title>',html,1))
     print(v,len(html))
 
 # --- SEO : canonical, og:url, contenu sans JavaScript ---
 import re as _re, json as _json, subprocess as _sp
-_CAN='https://claude.ai/artifact/KoxXaJCiPrGihTCReWJMTz'
+_CAN='https://massfr.github.io/atlas-totalenergies/'
 _names=_json.loads(_sp.run(['node','-e',"const P=require('./data/pdata.js');console.log(JSON.stringify(P.map(p=>[p.name,(p.co&&p.co.fr)||p.co,(p.hl&&p.hl.fr)||''])))"],capture_output=True,text=True).stdout)
 _esc=lambda s:str(s).replace('&','&amp;').replace('<','&lt;')
 _ns='<noscript><div class="wrap" style="padding:24px 16px"><h1>Atlas des projets TotalEnergies</h1><p>Site personnel et non officiel : '+str(len(_names))+' projets de TotalEnergies expliqués d’après le Document d’enregistrement universel 2025 et le rapport Sustainability &amp; Climate 2026. Activez JavaScript pour la carte interactive et les fiches.</p><ul>'+''.join(f'<li><strong>{_esc(n)}</strong> ({_esc(c)}) : {_esc(h)}</li>' for n,c,h in _names)+'</ul></div></noscript>'
-f='dist/index.html';_h=open(f,encoding='utf-8').read()
+f='docs/index.html';_h=open(f,encoding='utf-8').read()
 if 'rel="canonical"' not in _h:
     _h=_h.replace('<meta name="author"',f'<link rel="canonical" href="{_CAN}">\n<meta property="og:url" content="{_CAN}">\n<meta name="author"',1)
 _h=_h.replace('<main id="main" tabindex="-1"></main>','<main id="main" tabindex="-1">'+_ns+'</main>',1)

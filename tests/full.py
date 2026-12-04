@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-U=''+__import__('pathlib').Path('dist/index.html').resolve().as_uri()+''
+U=''+__import__('pathlib').Path('docs/index.html').resolve().as_uri()+''
 SIZES=[('tel-320',320,640),('tel-375',375,667),('tel-390',390,844),('tel-430',430,932),('tel-paysage',844,390),('tab-768',768,1024),('tab-820',820,1180),('tab-paysage',1024,768),('laptop',1280,800),('desk',1440,900),('wide',1920,1080)]
 JS="""()=>{const lum=c=>{const m=c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*m[0]+.7152*m[1]+.0722*m[2]};
 const bgOf=e=>{while(e){const s=getComputedStyle(e);if(s.backgroundImage!=='none'&&e.tagName!=='BODY')return null;const c=s.backgroundColor,m=c.match(/[\\d.]+/g);if(m&&(m.length<4||+m[3]>.9))return c;e=e.parentElement}return getComputedStyle(document.body).backgroundColor};
