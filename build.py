@@ -69,6 +69,9 @@ _ns='<noscript><div class="wrap" style="padding:24px 16px"><h1>Atlas des projets
 f='docs/index.html';_h=open(f,encoding='utf-8').read()
 if 'rel="canonical"' not in _h:
     _h=_h.replace('<meta name="author"',f'<link rel="canonical" href="{_CAN}">\n<meta property="og:url" content="{_CAN}">\n<meta name="author"',1)
+    _og=_CAN+'og-image.jpg'
+    _h=_h.replace('<meta name="author"',f'<meta property="og:image" content="{_og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Atlas des projets TotalEnergies : carte en courbes de niveau et titre Comprendre TotalEnergies à travers 58 projets">\n<meta name="twitter:image" content="{_og}">\n<meta name="author"',1)
+    _h=_h.replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image">',1)
 _h=_h.replace('<main id="main" tabindex="-1"></main>','<main id="main" tabindex="-1">'+_ns+'</main>',1)
 open(f,'w',encoding='utf-8').write(_h); print('seo post ok',len(_names))
 # photos du rapport plus utilisées : on retire les données
