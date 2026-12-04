@@ -1,0 +1,38 @@
+# Atlas des projets TotalEnergies
+
+Site personnel et non officiel de Massimo Feltrin : 58 projets de TotalEnergies expliqués à partir de deux documents publics, le Document d’enregistrement universel 2025 et le rapport Sustainability & Climate 2026.
+
+Le site tient dans un seul fichier HTML, sans framework : carte du monde interactive, fiches projet avec carte de localisation, page de chiffres, version française et anglaise, thème clair et sombre.
+
+## Contenu du dépôt
+
+| Dossier | Rôle |
+|---|---|
+| `src/` | Code de l’application : `core.js` (routes, fiches, cartes, recherche, SEO), `homeA.js` (accueil), `scenes.js` (illustrations), `style.css` et `A.css` (styles) |
+| `data/source.html` | Données des 58 projets, textes FR/EN et fond de carte |
+| `data/pdata.js` | Copie des données projets, utilisée par le build pour le contenu sans JavaScript |
+| `build.py` | Assemble `src/` et `data/` en un seul fichier |
+| `dist/index.html` | Le site prêt à publier |
+| `tests/` | Vérifications Playwright : affichage sur 11 tailles d’écran, contrastes, SEO |
+
+## Construire le site
+
+```bash
+python3 build.py          # écrit dist/index.html
+```
+
+Le build a besoin de Python 3 et de Node.js.
+
+## Lancer les vérifications
+
+```bash
+pip install playwright && playwright install chromium
+python3 tests/full.py     # affichage, contrastes, erreurs JavaScript
+python3 tests/seo.py      # titres, descriptions, textes alternatifs, liens
+```
+
+## Sources
+
+Tous les chiffres viennent du DEU 2025 (publié le 27 mars 2026) et du rapport Sustainability & Climate 2026 de TotalEnergies, avec la page citée sur chaque fiche. Seules les coordonnées GPS des sites ont été ajoutées pour placer les projets sur la carte ; les positions sont approximatives.
+
+Ce site n’est ni édité ni validé par TotalEnergies.
