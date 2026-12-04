@@ -2,6 +2,8 @@
 
 Site personnel et non officiel de Massimo Feltrin : 58 projets de TotalEnergies expliqués à partir de deux documents publics, le Document d’enregistrement universel 2025 et le rapport Sustainability & Climate 2026.
 
+**Voir le site : [Atlas des projets TotalEnergies](https://claude.ai/artifact/KoxXaJCiPrGihTCReWJMTz)**
+
 Le site tient dans un seul fichier HTML, sans framework : carte du monde interactive, fiches projet avec carte de localisation, page de chiffres, version française et anglaise, thème clair et sombre.
 
 ## Contenu du dépôt
