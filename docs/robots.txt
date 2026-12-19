@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://massfr.github.io/atlas-totalenergies/sitemap.xml

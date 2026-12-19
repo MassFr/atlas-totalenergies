@@ -30,55 +30,81 @@ meta=[l for l in L[:40] if l.startswith('<meta') or l.startswith('<script type="
 FONTS={'A':'family=Geist:wght@300..700','B':'family=Urbanist:wght@300..700','C':'family=Inter+Tight:wght@300..600'}
 NAMES={'A':'Atlas proposition 1','B':'Atlas proposition 2','C':'Atlas proposition 3'}
 scenes=open('src/scenes.js',encoding='utf-8').read()+'\n'+open('src/photos.js',encoding='utf-8').read()
-for v in 'A':
-    home=open(f'src/home{v}.js',encoding='utf-8').read()+('\n'+open('src/globe.js',encoding='utf-8').read() if v=='A' else '')
-    app=core.replace('/*__HOME__*/',home)
-    vcss=open(f'src/{v}.css',encoding='utf-8').read()
-    head='\n'.join([f'<title>{NAMES[v]}</title>']+meta)
-    head=head.replace('content="TotalEnergies — Projets et activités"','content="Atlas des projets TotalEnergies"').replace('content="Projets en énergie — portfolio non officiel"','content="Atlas des projets — site personnel non officiel"')
-    html=f'''<!DOCTYPE html>
+RESP_CSS="""
+/* mobile : l'en-tête se replie quand on descend, revient quand on remonte */
+header.top{transition:transform .25s ease}html.hdn header.top{transform:translateY(calc(-100% - 4px))}
+@media (prefers-reduced-motion:reduce){header.top{transition:none}}
+img,svg,video{max-width:100%}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+"""
+HDN_JS="""(function(){let y0=scrollY,tk=0;const R=document.documentElement,mq={get matches(){const h=document.querySelector('header.top');return !!h&&h.offsetHeight>80}};addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,h=document.querySelector('header.top');if(!mq.matches||y<140||(h&&h.contains(document.activeElement)&&document.activeElement!==document.body)){R.classList.remove('hdn')}else if(y>y0+6){R.classList.add('hdn')}else if(y<y0-6){R.classList.remove('hdn')}y0=y})},{passive:true});addEventListener('popstate',()=>R.classList.remove('hdn'))})();"""
+import json, os, shutil
+ROOT='/atlas-totalenergies/'
+v='A'
+home=open(f'src/home{v}.js',encoding='utf-8').read()+'\n'+open('src/globe.js',encoding='utf-8').read()
+app=core.replace('/*__HOME__*/',home)
+vcss=open(f'src/{v}.css',encoding='utf-8').read()
+for x in ('projets','donnees','demarche','en','assets'):
+    shutil.rmtree('docs/'+x,ignore_errors=True)
+os.makedirs('docs/assets',exist_ok=True)
+css=base_css+'\n'+fix_css+'\n'+vcss+'\n'+TE_CSS+'\n'+RESP_CSS
+open('docs/assets/app.css','w',encoding='utf-8').write(css)
+sprite=svg.replace('<svg width="0"','<svg id="sprite" width="0"',1)
+js='if(!document.getElementById("sprite"))document.body.insertAdjacentHTML("afterbegin",'+json.dumps(sprite,ensure_ascii=False)+');\n'+data+'\n'+scenes+'\n'+app+'\n'+HDN_JS
+# photos du rapport plus utilisées : on retire les données
+k=js.find('const IMGS=')
+if k>=0: e=js.find('\n',k); js=js[:k]+'const IMGS={};'+js[e:]
+open('docs/assets/app.js','w',encoding='utf-8').write(js)
+CAN='https://massfr.github.io'+ROOT
+OG=CAN+'og-image.jpg'
+shell=f"""<!DOCTYPE html>
 <html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-{head}
+<title>Atlas des projets TotalEnergies</title>
+<meta name="description" content="">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Massimo Feltrin">
+<meta name="theme-color" content="#ED0000">
+<link rel="canonical" href="{CAN}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas des projets TotalEnergies">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:url" content="{CAN}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="{OG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atlas des projets TotalEnergies : carte en courbes de niveau et titre Comprendre TotalEnergies à travers 58 projets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="{OG}">
+<link rel="icon" href="{ROOT}favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="{ROOT}sitemap.xml">
+<script type="application/ld+json" id="ld">{{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[v]}&display=swap">
-<style>
-{base_css}
-{fix_css}
-{vcss}
-{TE_CSS}
-</style>
+<link rel="stylesheet" href="{ROOT}assets/app.css?v=__V__">
+<script src="{ROOT}assets/app.js?v=__V__" defer></script>
+</head>
+<body>
 <a class="sr" href="#main" onclick="document.getElementById('main').focus();return false">Aller au contenu</a>
-{svg}
-<header class="top"><div class="wrap in"><a class="brand" href="#accueil"><i aria-hidden="true"></i><span id="brand"></span></a><nav class="main" id="nav" aria-label="Navigation"></nav><div class="tools"><button id="bl"></button><button id="bt"></button></div></div></header>
+<header class="top"><div class="wrap in"><a class="brand" href="{ROOT}"><i aria-hidden="true"></i><span id="brand"></span></a><nav class="main" id="nav" aria-label="Navigation"></nav><div class="tools"><button id="bl" type="button"></button><button id="bt" type="button"></button></div></div></header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="wrap"><span id="ft"></span><span>massimofeltrin13@gmail.com</span></div></footer>
-<script>
-{data}
-{scenes}
-{app}
-</script>
-'''
-    open('docs/index.html','w',encoding='utf-8').write(re.sub(r'<title>[^<]*</title>','<title>Atlas des projets TotalEnergies</title>',html,count=1))
-    print(v,len(html))
-
-# --- SEO : canonical, og:url, contenu sans JavaScript ---
-import re as _re, json as _json, subprocess as _sp
-_CAN='https://massfr.github.io/atlas-totalenergies/'
-_names=_json.loads(_sp.run(['node','-e',"const P=require('./data/pdata.js');console.log(JSON.stringify(P.map(p=>[p.name,(p.co&&p.co.fr)||p.co,(p.hl&&p.hl.fr)||''])))"],capture_output=True,text=True).stdout)
-_esc=lambda s:str(s).replace('&','&amp;').replace('<','&lt;')
-_ns='<noscript><div class="wrap" style="padding:24px 16px"><h1>Atlas des projets TotalEnergies</h1><p>Site personnel et non officiel : '+str(len(_names))+' projets de TotalEnergies expliqués d’après le Document d’enregistrement universel 2025 et le rapport Sustainability &amp; Climate 2026. Activez JavaScript pour la carte interactive et les fiches.</p><ul>'+''.join(f'<li><strong>{_esc(n)}</strong> ({_esc(c)}) : {_esc(h)}</li>' for n,c,h in _names)+'</ul></div></noscript>'
-f='docs/index.html';_h=open(f,encoding='utf-8').read()
-if 'rel="canonical"' not in _h:
-    _h=_h.replace('<meta name="author"',f'<link rel="canonical" href="{_CAN}">\n<meta property="og:url" content="{_CAN}">\n<meta name="author"',1)
-    _og=_CAN+'og-image.jpg'
-    _h=_h.replace('<meta name="author"',f'<meta property="og:image" content="{_og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Atlas des projets TotalEnergies : carte en courbes de niveau et titre Comprendre TotalEnergies à travers 58 projets">\n<meta name="twitter:image" content="{_og}">\n<meta name="author"',1)
-    _h=_h.replace('<meta name="twitter:card" content="summary">','<meta name="twitter:card" content="summary_large_image">',1)
-_h=_h.replace('<main id="main" tabindex="-1"></main>','<main id="main" tabindex="-1">'+_ns+'</main>',1)
-open(f,'w',encoding='utf-8').write(_h); print('seo post ok',len(_names))
-# photos du rapport plus utilisées : on retire les données
-_h=open(f,encoding='utf-8').read();_i=_h.find('const IMGS=')
-if _i>=0:
-    _j=_h.find('\n',_i);_h=_h[:_i]+'const IMGS={};'+_h[_j:];open(f,'w',encoding='utf-8').write(_h);print('IMGS retiré')
+</body>
+</html>
+"""
+import hashlib
+ver=hashlib.sha1((css+js).encode()).hexdigest()[:8]
+shell=shell.replace('__V__',ver)
+open('docs/index.html','w',encoding='utf-8').write(shell)
+open('docs/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF0000"/><stop offset=".3" stop-color="#FFD700"/><stop offset=".55" stop-color="#5FD530"/><stop offset=".75" stop-color="#007EFF"/><stop offset="1" stop-color="#9B13D5"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#g)"/><circle cx="16" cy="16" r="6" fill="#fff"/></svg>')
+print('assets',len(css),len(js),ver)
+import subprocess,sys
+r=subprocess.run([sys.executable,'prerender.py'])
+sys.exit(r.returncode)
