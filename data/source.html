@@ -841,7 +841,7 @@ const D={
 };
 const d=k=>D[k]?D[k][lang==='en'?1:0].replace(/__N__/g,P.length):k;
 const t=o=>o==null?'':(typeof o==='object'?o[lang]:o);
-const fmt=(v,dd=0)=>new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}).format(v);
+const NF={};const fmt=(v,dd=0)=>{const k=lang+dd;return (NF[k]||(NF[k]=new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}))).format(v)};
 const xy=(la,lo)=>[(lo+180)*1000/360,(90-la)*500/180];
 const A=id=>ACT.find(a=>a.id===id);
 const col=id=>`var(--${A(id).tone})`;

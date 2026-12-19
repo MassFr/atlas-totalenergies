@@ -36,7 +36,11 @@ for v in 'A':
     vcss=open(f'src/{v}.css',encoding='utf-8').read()
     head='\n'.join([f'<title>{NAMES[v]}</title>']+meta)
     head=head.replace('content="TotalEnergies — Projets et activités"','content="Atlas des projets TotalEnergies"').replace('content="Projets en énergie — portfolio non officiel"','content="Atlas des projets — site personnel non officiel"')
-    html=f'''{head}
+    html=f'''<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{head}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[v]}&display=swap">

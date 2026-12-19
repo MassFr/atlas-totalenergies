@@ -33,7 +33,7 @@ Object.assign(D,{
 const UPD={};
 const d=k=>D[k]?D[k][lang==='en'?1:0].replace(/__N__/g,P.length).replace(/__C__/g,new Set(P.flatMap(p=>p.cc)).size):k;
 const t=o=>o==null?'':(typeof o==='object'?o[lang]:o);
-const fmt=(v,dd=0)=>new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}).format(v);
+const NF={};const fmt=(v,dd=0)=>{const k=lang+dd;return (NF[k]||(NF[k]=new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-US',{minimumFractionDigits:dd,maximumFractionDigits:dd}))).format(v)};
 const xy=(la,lo)=>[(lo+180)*1000/360,(90-la)*500/180];
 const A=id=>ACT.find(a=>a.id===id);
 const col=id=>`var(--${A(id).tone})`;
@@ -135,12 +135,13 @@ function seo(r){const pr=P_BY[r],fr=lang==='fr';const pg={projets:fr?'Les projet
  const ld=$('ld');if(ld){const o={"@context":"https://schema.org","@type":pr?"Article":"WebSite","name":ttl,"headline":ttl,"description":desc,"inLanguage":lang,"url":url,"author":{"@type":"Person","name":"Massimo Feltrin","url":"https://www.linkedin.com/in/massimo-feltrin/"},"about":{"@type":"Organization","name":"TotalEnergies"}};if(pr){o.isPartOf={"@type":"WebSite","name":site,"url":CANON};o.citation=["TotalEnergies, Document d’enregistrement universel 2025","TotalEnergies, Sustainability & Climate 2026 Progress Report"]}if(pr)o.contentLocation={"@type":"Place","name":t(pr.loc)+', '+t(pr.co),"geo":{"@type":"GeoCoordinates","latitude":pr.ll[0],"longitude":pr.ll[1]}};ld.textContent=JSON.stringify(o)}}
 function render(scroll){const r=route();NOTES=[];paintChrome(r);let h;
  if(P_BY[r])h=proj(P_BY[r],P.findIndex(p=>p.id===r));else if(r==='projets')h=projets();else if(r==='donnees')h=donnees();else if(r==='demarche')h=demarche();else h=home();
- document.body.dataset.r=(P_BY[r]||['projets','donnees','demarche'].includes(r))?'page':'home';$('main').innerHTML=h+notesBlock();seo(r);if(scroll){window.scrollTo(0,0);$('main').focus({preventScroll:true})}post();words();if(typeof initGlobe==='function')initGlobe();if(typeof initSeq==='function')initSeq();if(typeof initTopo==='function')initTopo();pauseOff()}
+ document.body.dataset.r=(P_BY[r]||['projets','donnees','demarche'].includes(r))?'page':'home';if(scroll)window.scrollTo(0,0);$('main').innerHTML=h+notesBlock();seo(r);post();words();if(typeof initGlobe==='function')initGlobe();if(typeof initSeq==='function')initSeq();if(typeof initTopo==='function')initTopo();pauseOff();if(scroll)requestAnimationFrame(()=>$('main').focus({preventScroll:true}))}
 let PIO;function pauseOff(){if(!('IntersectionObserver'in window))return;PIO&&PIO.disconnect();PIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.ga-hero,.ga-mq,.ga-slide,.csc,.ga-card,.fc,figure.ill,.ga-float').forEach(x=>PIO.observe(x))}
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
 /* word-by-word reveal on scroll */
 let WR=[];function words(){WR=[...document.querySelectorAll('.rw')];WR.forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.appendChild(document.createTextNode(w));else{const s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s)}});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('sup'))walk(c)})};walk(el)});onScroll()}
 function onScroll(){const vh=innerHeight;WR.forEach(el=>{if(!el._w)el._w=[...el.querySelectorAll('.w')];const ws=el._w;if(RM){if(el._n!==ws.length){ws.forEach(w=>w.classList.add('on'));el._n=ws.length}return}const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length),o=el._n||0;if(n===o)return;const a=Math.min(n,o),b=Math.max(n,o);for(let i=a;i<b;i++)ws[i].classList.toggle('on',i<n);el._n=n})}
+let sTO=0;const RT=document.documentElement;addEventListener('scroll',()=>{if(!sTO)RT.classList.add('scr');clearTimeout(sTO);sTO=setTimeout(()=>{sTO=0;RT.classList.remove('scr')},180)},{passive:true});
 let sTick=0;addEventListener('scroll',()=>{if(sTick)return;sTick=requestAnimationFrame(()=>{sTick=0;onScroll()})},{passive:true});
 /* counters */
 let io;function post(){const cs=[...document.querySelectorAll('#main .cnt')];if(RM||!('IntersectionObserver'in window))return;io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);anim(e.target)}),{threshold:.4});cs.forEach(c=>io.observe(c))}
@@ -170,7 +171,7 @@ document.addEventListener('click',e=>{const pin=e.target.closest('.pin');if(pin&
 function refreshProjects(){const ptx=$('ptext');if(ptx)ptx.innerHTML=ptext();const f=firstSorted();const pc=$('pcount');if(pc)pc.textContent=cntTxt()+' · '+d('pz');const m=$('pmapw');if(m)m.innerHTML=worldMap(filtered(),f&&f.id,'pmap',1);const sl=$('sel');if(sl)sl.innerHTML=selCard(f);if(f)st.sel=f.id;const l=$('plist');if(l)l.innerHTML=plist();const g=$('pgrid');if(g)g.innerHTML=pgrid()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='bl'){lang=lang==='fr'?'en':'fr';try{localStorage.setItem('lang',lang)}catch(x){}render(false);return}
- if(b.id==='bt'){const dk=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dk?'light':'dark';paintChrome(route());return}
+ if(b.id==='bt'){const dk=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);const R0=document.documentElement;R0.classList.add('notr');R0.dataset.theme=dk?'light':'dark';paintChrome(route());requestAnimationFrame(()=>requestAnimationFrame(()=>R0.classList.remove('notr')));return}
  if(b.dataset.slide){const n=FEAT.length;st.fi=(st.fi+(+b.dataset.slide)+n)%n;const el=$('slide');if(el)el.outerHTML=slide();return}
  if(b.dataset.gt!=null){st.gt=+b.dataset.gt;const el=$('gal');if(el)el.outerHTML=gallery();const nb=document.querySelector('[data-gt="'+st.gt+'"]');nb&&nb.focus();return}
  if(b.dataset.fn){const n=$('note-'+b.dataset.fn);if(n){n.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});n.focus({preventScroll:true});n.classList.add('hl')}return}

@@ -212,12 +212,12 @@ details[open] .ga-pm:after{transform:rotate(0)}
 @media (min-width:761px){.ga-topo-h .ga-top{grid-template-columns:minmax(0,1fr);max-width:620px}.ga-topo-h .ga-top p{justify-self:start;margin-top:4px}}
 .ga-topo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tp{will-change:transform;transform-box:view-box;transform-origin:center}
-.tp1{animation:tp1 38s ease-in-out infinite alternate}.tp2{animation:tp2 46s ease-in-out infinite alternate}.tp3{animation:tp3 54s ease-in-out infinite alternate}
+
 @keyframes tp1{to{transform:translate(-36px,22px) rotate(.6deg)}}@keyframes tp2{to{transform:translate(28px,-18px) scale(1.03)}}@keyframes tp3{to{transform:translate(-18px,-26px) rotate(-.8deg)}}
 .tp-r{transform-box:fill-box;transform-origin:center;opacity:0;animation:tpr 3.2s ease-out infinite;will-change:transform,opacity}
 @keyframes tpr{0%{transform:scale(.2);opacity:.45}100%{transform:scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tp1,.tp2,.tp3,.tp-r{animation:none}}
-.px{will-change:transform}
+
 .tpl{stroke-dasharray:1;stroke-dashoffset:1;animation:tpd 2.6s cubic-bezier(.4,.1,.2,1) forwards}
 @keyframes tpd{to{stroke-dashoffset:0}}
 .ga-topo-h .ga-top,.ga-topo-h .ga-word{animation:gaIn .9s .2s cubic-bezier(.2,.8,.2,1) both}
@@ -268,9 +268,10 @@ header.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 .rw .w{transition:color .25s}
 .ga-hero{contain:paint}
 /* relief : couches bitmap composées par le GPU */
-.ga-topo .px{position:absolute;inset:0;will-change:transform}
-.tpi{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform;backface-visibility:hidden}
-.tpi.tp1{animation:tp1 38s ease-in-out infinite alternate}.tpi.tp2{animation:tp2 46s ease-in-out infinite alternate}.tpi.tp3{animation:tp3 54s ease-in-out infinite alternate}
+.ga-topo .px{position:absolute;inset:0}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.ga-topo .px{will-change:transform}}
+.tpi{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+
 @keyframes tp1{to{transform:translate3d(-30px,18px,0)}}@keyframes tp2{to{transform:translate3d(24px,-16px,0)}}@keyframes tp3{to{transform:translate3d(-16px,-22px,0)}}
 .tpp{position:absolute;width:0;height:0}
 .tpp:before{content:"";position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff}
@@ -468,3 +469,7 @@ span.ga-float.lpf{display:block;overflow:hidden}
 .ga-sin2 .ga-sn b{color:var(--fg)}.ga-sin2 .ga-sn span,.ga-sin2 .ga-cnt,.ga-sin2 .ga-q{color:var(--mut)}
 .ga-snav .ga-round{background:var(--bg)!important;color:var(--fg)!important;border:1.5px solid var(--fg)!important;opacity:1!important}
 .ga-snav .ga-round:hover{background:var(--fg)!important;color:var(--bg)!important}
+
+/* perf : animations SVG figées pendant le défilement (repeintes à chaque image sinon) */
+.scr svg *,.scr .lp-pu,.scr .tpp i{animation-play-state:paused!important}
+.notr *,.notr *:before,.notr *:after{transition:none!important}
