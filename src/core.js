@@ -199,6 +199,7 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='q')return;const ul=$('
 document.addEventListener('pointerdown',e=>{const li=e.target.closest&&e.target.closest('#qs li');if(li){e.preventDefault();pickSug(+li.dataset.i);return}const ul=$('qs');if(ul&&!ul.hidden&&!e.target.closest('.qwrap')){ul.hidden=true;$('q').setAttribute('aria-expanded','false')}});
 document.addEventListener('focusin',e=>{if(e.target.id==='q'&&e.target.value.trim())showSug()});
 document.addEventListener('change',e=>{if(e.target.id==='sst'){st.stat=e.target.value;st.pg=0;refreshProjects()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a.brand');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if((location.hash||'#accueil')==='#accueil'){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}else location.hash='accueil'});
 addEventListener('hashchange',()=>render(true));
 render(false);
 })();
